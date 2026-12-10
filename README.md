@@ -1,77 +1,100 @@
-Mini Shop
 
-A Flask-based e-commerce application built as a practical learning project for Web Application Security and Penetration Testing.
+# Mini Shop
 
-Features
+A Flask-based e-commerce web application built as a hands-on project to learn and practice **Web Application Security** and **Penetration Testing**.
 
-User registration and login.
+## Overview
 
-Password hashing.
+Mini Shop provides basic e-commerce functionality, including user authentication, product browsing, and order management.
 
-Product listing and order management.
+The project also serves as a practical environment for implementing and testing common web security protections.
 
-REST API endpoints.
+## Features
 
-Session-based authentication.
+- User registration and login
+- Password hashing
+- Product listing and order management
+- REST API endpoints
+- Session-based authentication
+- CSRF protection
+- Input validation
+- Rate limiting
+- Security headers
+- Content Security Policy (CSP)
 
-CSRF protection.
+## Technologies
 
-Input validation.
+| Technology | Purpose |
+|---|---|
+| Python | Backend |
+| Flask | Web framework |
+| SQLite | Database |
+| HTML & CSS | Frontend |
+| JavaScript | Client-side functionality |
+| Flask-Limiter | Rate limiting |
 
-Rate limiting.
+## Security
 
-Security headers and Content Security Policy (CSP).
+Security concepts implemented and explored in this project:
 
-Technologies Used
+- Authentication and session management
+- Password security
+- Cross-Site Request Forgery (CSRF) protection
+- Input validation
+- API security
+- Security headers and CSP
+- Rate limiting
 
-Python
+## Installation
 
-Flask
+### 1. Clone the repository
 
-SQLite
-
-HTML, CSS, JavaScript
-
-Flask-Limiter
-
-Installation
-
-Clone the repository:
-
+```bash
 git clone https://github.com/Musaab54/mini-shop.git
 cd mini-shop
+```
 
-Create and activate a virtual environment:
+### 2. Create a virtual environment
 
+```bash
 python3 -m venv venv
 source venv/bin/activate
+```
 
-Install dependencies:
+### 3. Install dependencies
 
+```bash
 pip install Flask Flask-Limiter python-dotenv
+```
 
-Configure your environment variables in a .env file:
+### 4. Configure environment variables
 
+Create a `.env` file in the project directory:
+
+```env
 SECRET_KEY=your-secret-key
+```
 
-Initialize the database:
+Use a strong, randomly generated secret key.
 
+### 5. Initialize the database
+
+```bash
 python init_db.py
+```
 
-Run the application:
+### 6. Run the application
 
+```bash
 python app.py
+```
 
-Open the application at:
+Open your browser:
 
+```text
 http://127.0.0.1:5000
+```
 
-Security Testing
-
-This project is used as a hands-on environment for learning and practicing web application security testing.
-
-Topics include authentication, authorization, CSRF, API security, input validation, and security misconfigurations.
-
-Disclaimer
+## Disclaimer
 
 This project is intended for educational purposes and authorized security testing only.
