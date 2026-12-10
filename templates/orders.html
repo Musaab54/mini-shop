@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+<title>My Orders - Mini Shop</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-container">
+
+    <a class="logo" href="/">Mini Shop</a>
+
+    <div class="nav-links">
+
+        <a href="/">Products</a>
+        <a href="/profile">Profile</a>
+        <a href="/orders">Orders</a>
+        <form action="{{ url_for('logout') }}" method="POST" class="logout-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="logout-link">Logout</button></form>
+
+    </div>
+
+</div>
+
+
+</nav>
+
+<main class="container">
+
+<section class="page-header">
+
+    <h1>My Orders</h1>
+
+    <p>
+        View your previous orders.
+    </p>
+
+</section>
+
+
+{% if orders %}
+
+    <div class="orders-grid">
+
+        {% for order in orders %}
+
+            <div class="order-card">
+
+                <div class="order-header">
+
+                    <h3>
+                        {{ order["name"] }}
+                    </h3>
+
+                    <span>
+                        #{{ order["id"] }}
+                    </span>
+
+                </div>
+
+                <p>
+                    Price:
+                    <strong>${{ order["price"] }}</strong>
+                </p>
+
+                <p>
+                    Quantity:
+                    <strong>{{ order["quantity"] }}</strong>
+                </p>
+
+                <button class="delete-btn" data-order-id="{{ order['id'] }}">
+                    Delete Order
+		</button>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="empty-state">
+
+        <h2>No Orders Yet</h2>
+
+        <p>
+            You haven't placed any orders yet.
+        </p>
+
+        <a class="primary-link" href="/">
+            Browse Products
+        </a>
+
+    </div>
+
+{% endif %}
+
+</main>
+
+    <script src="{{ url_for('static', filename='js/orders.js') }}"></script>
+
+</body>
+
+</html>

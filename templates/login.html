@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login - Mini Shop</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-container">
+
+        <a class="logo" href="/">Mini Shop</a>
+
+        <div class="nav-links">
+            <a href="/">Products</a>
+            <a href="/register">Register</a>
+        </div>
+
+    </div>
+</nav>
+
+
+<main class="container">
+
+    <div class="auth-card">
+
+        <h1>Welcome Back</h1>
+
+	{% if error %} 
+	    <p class="error-message"> 
+		{{ error }} 
+	    </p> 
+	{% endif %}
+
+        <p class="auth-subtitle">
+            Login to your account
+        </p>
+
+        <form action="/login" method="POST">
+
+            <label for="username">
+                Username
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                required
+            >
+
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+            >
+
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="/register">Create one</a>
+        </p>
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.py[cod]
+venv/
+database.db
+*.sqlite
+*.sqlite3
+templates_backup/
+nano

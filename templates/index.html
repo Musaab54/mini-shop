@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Shop</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+
+</head>
+
+<body>
+
+
+<nav>
+    <div class="nav-container">
+
+        <a class="logo" href="/">
+            Mini Shop
+        </a>
+
+        <div class="nav-links">
+
+            <a href="/">Products</a>
+
+            {% if session.get("user_id") %}
+
+                <a href="/profile">Profile</a>
+                <a href="/orders">Orders</a>
+                <form action="{{ url_for('logout') }}" method="POST" class="logout-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="logout-link">Logout</button></form>
+
+            {% else %}
+
+                <a href="/register">Register</a>
+                <a href="/login">Login</a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</nav>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <h1>Welcome to Mini Shop</h1>
+
+        {% if session.get("user_id") %}
+
+            <p>
+                Welcome back!
+                Browse our products and place your order.
+            </p>
+
+        {% else %}
+
+            <p>
+                Discover our products and start shopping today.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <section class="products-section">
+
+        <h2>Products</h2>
+
+        <div id="products" class="products-grid"></div>
+
+    </section>
+
+</main>
+
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+
+</body>
+</html>
